@@ -1,0 +1,33 @@
+Note: Docker should be up and running in your system
+1. Installation in windows:
+# curl.exe -Lo kind-windows-amd64.exe https://kind.sigs.k8s.io/dl/v0.33.0/kind-windows-amd64
+
+# Move-Item .\kind-windows-amd64.exe c:\some-dir-in-your-PATH\kind.exe
+
+2. Create Cluster:
+we have write the config file then run the below command
+
+kind create cluster --config kind-example-config.yaml
+
+3. Install kubectl:
+
+winget install Kubernetes.kubectl
+
+
+4. Get information about a specific cluster
+kubectl cluster-info --context kind-dev-cluster
+
+5. List all kind clusters
+.\kind.exe get clusters
+
+6. Get nodes of a specific cluster
+kubectl get nodes --context kind-dev-cluster
+
+7. Get detailed node information:
+kubectl describe nodes --context kind-dev-cluster
+
+8. Create pods
+ kubeclt apply -f .\pod.yml
+
+9. get pods details
+kubectl get pods
