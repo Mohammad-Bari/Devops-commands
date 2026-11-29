@@ -31,3 +31,16 @@ kubectl describe nodes --context kind-dev-cluster
 
 9. get pods details
 kubectl get pods
+
+10. delete pods:
+kubectl delete pods nginx-pod
+
+11. port forwarding:
+
+To access the appliction locally(out side container ) we have to do port forwarding
+command:
+kubectl port-forward pod/nginx-pod 8081:80
+
+8081 -> local port
+80-> container port 
+pod/nginx-pod -> pod name
