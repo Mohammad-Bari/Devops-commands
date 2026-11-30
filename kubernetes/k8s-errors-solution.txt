@@ -1,0 +1,172 @@
+Problem statement:
+
+I created a 4-node Kubernetes cluster using kind on Windows. All four Docker containers were running, but when I tried to interact with the Kubernetes cluster using kubectl, I received a connection-refused error.
+For example, when I executed:
+
+kubectl get nodes
+
+Error: Unable to connect to the server:
+dial tcp 127.0.0.1:64758:
+connectex: No connection could be made because the target machine actively refused it.
+
+The Kubernetes API server was configured to use: 
+https://127.0.0.1:64758
+However, the connection was not available.
+
+
+3. Investigation and troubleshooting
+Step 1: Check running Docker containers
+docker ps
+CONTAINER ID   IMAGE                  STATUS          NAMES
+ad22189c57c9   kindest/node:v1.35.0   Up 39 minutes   demo-cluster-control-plane
+3a5b885979fb   kindest/node:v1.35.0   Up 39 minutes   demo-cluster-worker3
+63e1c151dc55   kindest/node:v1.35.0   Up 39 minutes   demo-cluster-worker
+6e9525adcf06   kindest/node:v1.35.0   Up 39 minutes   demo-cluster-worker2
+
+Observation: All four Kubernetes node containers were running. The cluster containers had not been stopped.
+
+Step 2: Check the kind cluster
+.\kind.exe get clusters
+demo-cluster
+Observation: The kind cluster existed.
+
+
+Step 3: Check the Kubernetes context
+kubectl config current-context
+kind-demo-cluster
+The correct Kubernetes context was selected.
+
+Step 4: Check the kubeconfig
+kubectl config view --minify
+clusters:
+- cluster:
+    server: https://127.0.0.1:64758
+  name: kind-demo-cluster
+
+  Observation: The kubeconfig was pointing to 127.0.0.1:64758, but the Kubernetes API server was not accessible through that endpoint.
+
+Step 5: Check the API server port mapping
+docker inspect demo-cluster-control-plane --format '{{json .NetworkSettings.Ports}}'
+{"6443/tcp":[]}
+Observation: The control-plane container's port 6443 was not mapped to a host port.
+
+Step 6: Attempt to export kubeconfig
+.\kind.exe export kubeconfig --name demo-cluster
+
+ERROR: failed to get api server port:
+
+error calling index:
+reflect: slice index out of range
+
+Reason: kind was unable to retrieve a host-port mapping for the control-plane API server because the Docker port mapping was empty.
+
+Step 7: Check the Docker network
+docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+1974630044b7   bridge    bridge    local
+96094100df77   host      host      local
+a4ec2418fc1d   kind      bridge    local
+047d3ffa7ba9   none      null      local
+
+The kind network existed.
+
+Check the control-plane network:
+
+docker inspect demo-cluster-control-plane --format '{{json .NetworkSettings.Networks}}'
+Output showed that the control-plane container was connected to the kind network with IP 172.18.0.3.
+
+
+Root cause identified
+
+The existing kind control-plane container was running, but its Kubernetes API server port (6443) did not have a Docker host-port mapping. As a result, kubeconfig was pointing to an unavailable localhost endpoint (127.0.0.1:64758), and kubectl could not connect to the API server.
+
+The issue was not caused by the Pod YAML, the worker nodes, or the Kubernetes context itself. The problem was the connection path between the Windows host and the Kubernetes API server.
+
+5. Solution: Create a proxy to access the existing Kubernetes API server
+Instead of recreating the Kubernetes cluster, we can use a separate proxy container to forward traffic from Windows to the existing control-plane container.
+
+This is a recovery workaround. It has not yet been confirmed successful in this environment.
+Step 1: Attempt to create a proxy
+Initially, I ran:
+docker run -d --name kind-api-proxy --network kind -p 64758:64758 alpine/socat TCP-LISTEN:64758,fork,reuseaddr TCP:demo-cluster-control-plane:6443
+
+
+Error:
+ports are not available:
+exposing port TCP 0.0.0.0:64758
+bind: An attempt was made to access a socket
+in a way forbidden by its access permissions.
+
+
+Reason: Windows refused to bind the host port 64758. This may happen because the port is within a reserved or excluded port range.
+Step 2: Remove the failed proxy container
+When I attempted to use another proxy command, I received:
+Conflict. The container name "/kind-api-proxy"
+is already in use.
+
+
+The previous failed container still occupied the name.
+
+Remove only that failed proxy container:
+docker rm kind-api-proxy
+
+
+This removes the failed proxy container only. It does not delete your Kubernetes cluster.
+Step 3: Create the proxy with an automatically assigned host port
+Run:
+docker run -d --name kind-api-proxy --network kind -p 127.0.0.1::6443 alpine/socat TCP-LISTEN:6443,fork,reuseaddr TCP:demo-cluster-control-plane:6443
+
+
+How this command works:
+Parameter	Purpose
+--name kind-api-proxy	Names the proxy container
+--network kind	Connects the proxy to the kind Docker network
+-p 127.0.0.1::6443	Assigns an available host port to container port 6443
+alpine/socat	Runs the lightweight TCP proxy
+TCP-LISTEN:6443	Listens on port 6443 inside the proxy container
+TCP:demo-cluster-control-plane:6443	Forwards traffic to the control-plane API server
+
+Step 4: Find the assigned host port
+Run:
+docker port kind-api-proxy 6443/tcp
+
+
+Example output:
+127.0.0.1:53142
+
+
+Use the actual port Docker assigns, not the example port.
+Step 5: Update kubeconfig
+If Docker assigns port 53142, execute:
+kubectl config set-cluster kind-demo-cluster --server=https://127.0.0.1:53142
+
+
+Replace 53142 with your actual port.
+
+This updates the server address of the existing Kubernetes cluster entry in kubeconfig.
+Step 6: Verify connectivity
+Check connectivity:
+Test-NetConnection 127.0.0.1 -Port 53142
+
+
+Expected:
+TcpTestSucceeded : True
+
+
+Then check the cluster:
+kubectl cluster-info
+
+
+Finally, check the nodes:
+kubectl get nodes
+
+
+Expected output should show all four nodes:
+NAME                       STATUS   ROLES           AGE   VERSION
+demo-cluster-control-plane  Ready    control-plane   ...   ...
+demo-cluster-worker         Ready    <none>          ...   ...
+demo-cluster-worker2        Ready    <none>          ...   ...
+demo-cluster-worker3        Ready    <none>          ...   ...
+
+
+The goal is to restore access to the existing cluster without deleting or recreating any of its nodes.
