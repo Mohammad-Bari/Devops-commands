@@ -103,3 +103,36 @@ kubectl get pods -n <namespace-name>
 ```powershell
 kubectl port-forward pod/<pod-name> 8081:80 -n <namespace-name>
 ```
+
+## 16. Create deployment
+
+```powershell
+kubectl apply -f deployment.yml
+```
+
+## 17. Get deployment details
+
+```powershell
+kubectl get deployment
+```
+## 18. check replicas
+
+```powershell
+kubectl get pods -n <namespace name>
+OR
+kubectl get pods -n nginx-pod -o wide
+OR
+ kubectl describe pods -n nginx-pod
+```
+
+
+## 19. Replica scale up
+
+```powershell
+kubectl get deployment
+```
+## 20. scale up/down command
+
+```powershell
+kubectl scale deployment nginx-pod-deployment -n nginx-pod --replicas=2
+```
