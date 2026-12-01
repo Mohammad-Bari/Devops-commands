@@ -1,1 +1,105 @@
 # Devops-commands
+
+## 1. Install KIND on Windows
+
+Download KIND:
+
+```powershell
+curl.exe -Lo kind-windows-amd64.exe https://kind.sigs.k8s.io/dl/v0.33.0/kind-windows-amd64
+```
+
+Move the executable:
+
+```powershell
+Move-Item .\kind-windows-amd64.exe C:\some-dir-in-your-PATH\kind.exe
+```
+
+Verify installation:
+
+```powershell
+kind version
+```
+
+## 2. Create a KIND cluster
+
+```powershell
+kind create cluster --config kind-example-config.yaml
+```
+
+## 3. Install kubectl
+
+```powershell
+winget install Kubernetes.kubectl
+```
+
+## 4. Get cluster information
+
+```powershell
+kubectl cluster-info --context kind-dev-cluster
+```
+
+## 5. List KIND clusters
+
+```powershell
+kind get clusters
+```
+
+## 6. Get nodes
+
+```powershell
+kubectl get nodes --context kind-dev-cluster
+```
+
+## 7. Describe nodes
+
+```powershell
+kubectl describe nodes --context kind-dev-cluster
+```
+
+## 8. Create pod
+
+```powershell
+kubectl apply -f .\pod.yml
+```
+
+## 9. Get pods
+
+```powershell
+kubectl get pods
+```
+
+## 10. Delete pod
+
+```powershell
+kubectl delete pod nginx-pod
+```
+
+## 11. Port forwarding
+
+```powershell
+kubectl port-forward pod/nginx-pod 8081:80
+```
+
+## 12. Create namespace
+
+```powershell
+kubectl apply -f .\Namespace.yml
+```
+
+## 13. Get namespaces
+
+```powershell
+kubectl get ns
+```
+
+## 14. Get pods from namespace
+
+```powershell
+kubectl get pods -n <namespace-name>
+```
+
+## 15. Port forwarding from namespace
+
+```powershell
+kubectl port-forward pod/<pod-name> 8081:80 -n <namespace-name>
+```
