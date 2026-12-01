@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flask-app-deployment
+  namespace: flask-app
+  labels:
+    app: flask-app-label
+
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: flask-app-label
+
+  template:
+    metadata:
+      labels:
+        app: flask-app-label
+
+    spec:
+      containers:
+        - name: flask-app
+          image: mdbari786/two-tier-flask-app:latest
+          ports:
+          - containerPort: 5000
+
+          env:
+          - name: MYSQL_HOST
+            value: "127.0.0.1"
+          - name: MYSQL_PORT
+            value: "3306"
+          - name: MYSQL_USER
+            value: "admin"
+          - name: MYSQL_PASSWORD
+            value: "admin"
+          - name: MYSQL_DB
+            value: "devops"
+
+        # MySQL Database
+        - name: mysql
+          image: mysql:8.4
+          ports:
+          - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "root"
+            - name: MYSQL_DATABASE
+              value: "devops"
+            - name: MYSQL_USER
+              value: "admin"
+            - name: MYSQL_PASSWORD
+              value: "admin"
+

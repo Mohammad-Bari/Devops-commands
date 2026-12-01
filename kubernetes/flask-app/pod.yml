@@ -1,0 +1,41 @@
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: flask-app
+  namespace: flask-app
+
+spec:
+  containers:
+    # Flask Application
+    - name: flask-app
+      image: mdbari786/two-tier-flask-app:latest
+      ports:
+        - containerPort: 5000
+      env:
+        - name: MYSQL_HOST
+          value: "127.0.0.1"
+        - name: MYSQL_PORT
+          value: "3306"
+        - name: MYSQL_USER
+          value: "admin"
+        - name: MYSQL_PASSWORD
+          value: "admin"
+        - name: MYSQL_DB
+          value: "devops"
+
+    # MySQL Database
+    - name: mysql
+      image: mysql:8.4
+      ports:
+        - containerPort: 3306
+      env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: "root"
+        - name: MYSQL_DATABASE
+          value: "devops"
+        - name: MYSQL_USER
+          value: "admin"
+        - name: MYSQL_PASSWORD
+          value: "admin"
