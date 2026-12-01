@@ -44,3 +44,18 @@ kubectl port-forward pod/nginx-pod 8081:80
 8081 -> local port
 80-> container port 
 pod/nginx-pod -> pod name
+
+
+12. Namespaces:
+Kubectl apply -f Namespace.yml
+
+13. get namespace 
+kubeclt get Namespaces OR kubeclt get ns
+
+14. find the pod details from namespace 
+kubectl get pods -n <namespace name>
+
+15. port forwarding for namespace
+kubeclt port-forward pod/<pod-name> -n <namespace name>
+
+16. 
