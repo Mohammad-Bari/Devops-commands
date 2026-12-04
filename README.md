@@ -82,8 +82,9 @@ Pods - kubectl port-forward pod/nginx-pod 8081:80 &
 K8s Service - kubectl port-forward service/bankapp-service 8080:8080 -n bankapp &
 &-> Command will run in banckground
 ```
-```powershell
 ## Windows
+```powershell
+
 Start-Process kubectl -ArgumentList "port-forward service/bankapp-service 8080:8080 -n bankapp"
 Get-Job
 Stop-Job -Id 1
