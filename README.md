@@ -204,6 +204,15 @@ while ($true) {
     Start-Sleep -Seconds 2
 }        
 ```
+## 28. Load Docker image in kind cluster
+```powershell
+build image - docker build -t trainwithsubham/bankapp:k8s .
+After creating the image load it to kind cluster
+
+kind load docker-image trainwithsubham/bankapp:k8s --name demo-cluster
+```
+
+
 
 
 
