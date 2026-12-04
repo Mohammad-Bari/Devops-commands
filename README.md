@@ -136,3 +136,28 @@ kubectl get deployment
 ```powershell
 kubectl scale deployment nginx-pod-deployment -n nginx-pod --replicas=2
 ```
+
+## 21. persistent volume
+
+```powershell
+kubectl apply -f <menifest file name>
+and
+kubectl get pv
+```
+
+## 22. persistent volume claim
+
+```powershell
+kubectl apply -f <claim menifest file name>
+and
+kubectl get pv -> status Bound
+```
+
+## 23. describe pod
+```powershell
+ kubectl describe pod <pod name - mysql-d64b76db5-pkf7v> -n <namespacce>bankapp
+
+```
+
+
+
