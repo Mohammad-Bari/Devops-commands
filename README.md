@@ -156,8 +156,55 @@ kubectl get pv -> status Bound
 ## 23. describe pod
 ```powershell
  kubectl describe pod <pod name - mysql-d64b76db5-pkf7v> -n <namespacce>bankapp
-
 ```
+
+## 24. Create service
+```powershell
+ kubectl apply -f .\service.yml
+
+ kubectl get svc -n <namespace> bankapp
+```
+
+## 25. Base64 convert
+```powershell
+Windows - [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("Test@123"))
+Linux & MAC - echo -n "Test@123" | base64 
+```
+
+## 26. Watch Kubernetes deployments
+```powershell
+Windows -
+while ($true) {
+    Clear-Host
+    kubectl get deployments -n bankapp
+    Start-Sleep -Seconds 2
+}
+OR kubectl get deployments -n bankapp --watch
+
+Linux - watch kubectl get deployments -n bankapp                
+```
+
+## 27. Watch Kubernetes pods
+```powershell
+Windows -
+while ($true) {
+    Clear-Host
+    kubectl get pods -n bankapp
+    Start-Sleep -Seconds 2
+}
+
+Linux - watch kubectl get pods -n bankapp  OR kubectl get pods -n bankapp --watch          
+```
+
+## 28. Watch all Kubernetes resources
+```powershell
+while ($true) {
+    Clear-Host
+    kubectl get all -n bankapp
+    Start-Sleep -Seconds 2
+}        
+```
+
 
 
 
