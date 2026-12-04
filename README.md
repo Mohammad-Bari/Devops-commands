@@ -86,6 +86,11 @@ K8s Service - kubectl port-forward service/bankapp-service 8080:8080 -n bankapp 
 ```powershell
 
 Start-Process kubectl -ArgumentList "port-forward service/bankapp-service 8080:8080 -n bankapp"
+OR
+Start-Job -ScriptBlock {
+    kubectl port-forward service/bankapp-service 8080:8080 -n bankapp
+}
+
 Get-Job
 Stop-Job -Id 1
 Remove-Job -Id 1
