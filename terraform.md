@@ -10,3 +10,19 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashi
 
 sudo apt update && sudo apt install terraform
 ```
+
+
+## Terraform command :
+
+```powershell
+1. terraform init
+```
+```powershell
+2. terraform plan
+```
+```powershell
+3. terraform apply
+```
+```powershell
+4. terraform destroy
+```
