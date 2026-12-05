@@ -13,7 +13,6 @@ sudo apt update && sudo apt install terraform
 
 
 ## Terraform command :
-1. 
 ```powershell
 1. terraform init
 ```
@@ -25,4 +24,9 @@ sudo apt update && sudo apt install terraform
 ```
 ```powershell
 4. terraform destroy
+```
+
+## Destroy specific resource 
+```powershell
+terraform destroy -target=resource_type.resource_name (locl_file.my_file)
 ```
