@@ -13,17 +13,23 @@ sudo apt update && sudo apt install terraform
 
 
 ## Terraform command :
+
+TWS- https://github.com/LondheShubham153/terraform-for-devops/blob/main/ec2.tf
 ```powershell
 1. terraform init
 ```
 ```powershell
-2. terraform plan
+2. terraform validate
 ```
 ```powershell
-3. terraform apply
+3. terraform plan
 ```
 ```powershell
-4. terraform destroy
+4. terraform apply OR terraform apply -auto--approve
+
+```
+```powershell
+5. terraform destroy
 ```
 
 ## Destroy specific resource 
