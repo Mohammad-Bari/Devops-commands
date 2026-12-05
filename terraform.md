@@ -36,3 +36,13 @@ TWS- https://github.com/LondheShubham153/terraform-for-devops/blob/main/ec2.tf
 ```powershell
 terraform destroy -target=resource_type.resource_name (locl_file.my_file)
 ```
+
+## Format Terraform code
+```powershell
+terraform fmt
+```
+
+## Creating profile
+```powershell
+aws login --profile prod
+```
