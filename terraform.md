@@ -13,7 +13,7 @@ sudo apt update && sudo apt install terraform
 
 
 ## Terraform command :
-
+1. 
 ```powershell
 1. terraform init
 ```
