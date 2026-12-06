@@ -46,3 +46,20 @@ terraform fmt
 ```powershell
 aws login --profile prod
 ```
+
+
+## Terraform State List
+### It will show the state of all resources
+```powershell
+Terraform State List
+```
+
+## Specific resource State
+### It will show Specific resource State
+```powershell
+Terraform State <State Name of the resource>
+```
+
+
+
+
