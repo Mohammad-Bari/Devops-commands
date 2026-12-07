@@ -10,3 +10,7 @@ sudo apt install ansible
 
 ```
 
+## 2. Update worker nodes ip in host file 
+<img width="1135" height="306" alt="image" src="https://github.com/user-attachments/assets/d57c656e-6443-472f-8ae5-f0407dabcb81" />
+
+
