@@ -54,7 +54,49 @@ ansible servers -a "df -h"
 ```powershell
 ansible-vault encrypt secrets.yml --vault-password-file vault_password.txt
 ```
-<img width="1111" height="250" alt="image" src="https://github.com/user-attachments/assets/f7934ca9-ffd2-43a3-b1be-73157cb78448" />
+<img width="1179" height="295" alt="image" src="https://github.com/user-attachments/assets/91dfe98a-5760-4e2c-98ff-4341b9457814" />
+
+
+## 4. Roles in Ansible
+```powershell
+ansible-galaxy init role/docker
+```
+<img width="1609" height="536" alt="image" src="https://github.com/user-attachments/assets/b968df49-49ae-4497-b497-66442582daad" />
+
+## 5. roles folder structure
+
+## Ansible Role Directory Structure
+
+| Directory / File | Purpose | Example |
+|---|---|---|
+| `README.md` | Contains documentation about the role, its usage, and configuration. | Installation steps and role execution instructions. |
+| `defaults/` | Stores default variables with the lowest variable priority. | `main.yml` - `docker_version: latest` |
+| `files/` | Stores static files that Ansible copies to managed nodes. | `docker-compose.yml`, `index.html` |
+| `handlers/` | Contains tasks that execute only when notified by another task. | Restart Docker when its configuration changes. |
+| `meta/` | Stores role metadata and dependencies on other roles. | Define a dependency on the `common` role. |
+| `tasks/` | Contains the main automation tasks executed by the role. | Install Docker, start services, create users. |
+| `templates/` | Stores Jinja2 templates used to generate dynamic configuration files. | `nginx.conf.j2` |
+| `tests/` | Contains inventory files and playbooks used to test the role. | `inventory`, `test.yml` |
+| `vars/` | Stores role variables with higher priority than `defaults/`. | `main.yml` - `docker_package: docker-ce` |
+
+## Quick Reference
+
+| Directory | Remember As |
+|---|---|
+| `defaults/` | Default values |
+| `files/` | Static files |
+| `handlers/` | Triggered tasks |
+| `meta/` | Dependencies and metadata |
+| `tasks/` | Actual automation work |
+| `templates/` | Dynamic configuration files |
+| `tests/` | Testing |
+| `vars/` | Role variables |
+| `README.md` | Documentation |
+
+<img width="868" height="613" alt="image" src="https://github.com/user-attachments/assets/07e87190-74e8-414e-9d24-2e21c4bd3e7f" />
+
+
+
 
 
 
