@@ -10,6 +10,8 @@ sudo apt install ansible
 
 ```
 ## 2. change hosts file permission
+<img width="1135" height="306" alt="image" src="https://github.com/user-attachments/assets/d57c656e-6443-472f-8ae5-f0407dabcb81" />
+
 ```powershell
 cd /etc/ansible/
 sudo chmod 664 hosts && sudo chown ubuntu hosts
@@ -28,7 +30,25 @@ worker nodes details need to update in hosts file
   # ansible_host_key_checking=false -> This is optinal , if you are facing fingerprint then u can use it
 ```
 
-## 2. Update worker nodes ip in host file 
-<img width="1135" height="306" alt="image" src="https://github.com/user-attachments/assets/d57c656e-6443-472f-8ae5-f0407dabcb81" />
+## 3. Run ansible ping command
+```powershell
+ansible servers -m ping
+```
+
+## 4. Ansible Adhoc commands:
+- Update worker nodes packages:
+```powershell
+ansible servers -a "sudo apt update"
+
+Single worker node update
+ansible Worker-Ubuntu-Server -a "sudo apt update"
+```
+- Check utilization:
+```powershell
+ansible servers -a "free -h"
+ansible servers -a "df -h"
+```
+
+
 
 
