@@ -50,5 +50,14 @@ ansible servers -a "df -h"
 ```
 
 
+## 3. secrets encription (vault)
+```powershell
+ansible-vault encrypt secrets.yml --vault-password-file vault_password.txt
+<img width="1111" height="250" alt="image" src="https://github.com/user-attachments/assets/f7934ca9-ffd2-43a3-b1be-73157cb78448" />
+
+```
+
+
+
 
 
