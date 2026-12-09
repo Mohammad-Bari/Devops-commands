@@ -1,6 +1,8 @@
 
 # Ansible-Commands
 
+Github - https://github.com/TrainWithShubham/ansible-in-one-shot
+
 ## 1. Install Ansible
 ```powershell
 sudo apt update
@@ -94,6 +96,20 @@ ansible-galaxy init role/docker
 | `README.md` | Documentation |
 
 <img width="868" height="613" alt="image" src="https://github.com/user-attachments/assets/07e87190-74e8-414e-9d24-2e21c4bd3e7f" />
+
+
+
+## 4. Template.tpl
+```powershell
+[servers]
+%{name} ansible_host= { IP }
+%{name} ansible_user= { username }
+[all:vars]
+ansible_ssh_private_key_file= { ssh_key_file_}
+ansible_python_interpreter= { python_version
+ansible_host_key_checking=false
+```
+ 
 
 
 
